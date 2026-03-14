@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Webhook Receiver</title>
+</head>
+<body>
+  <h1>Webhook Receiver</h1>
+  <p>This site is ready to accept quiz results from Website A.</p>
+  <script>
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+app.post("/webhook", (req, res) => {
+  const userData = req.body;
+  console.log("Received quiz data:", userData);
+  res.status(200).send("Data received successfully");
+});
+app.listen(3000, () => console.log("Webhook running on http://localhost:3000/webhook"));
+  </script>
+</body>
+</html>
